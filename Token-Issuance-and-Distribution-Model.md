@@ -26,13 +26,13 @@ GitToken software issues Ethereum tokens whenever a valid GitHub web hook event 
 | project_card | 250 | Any time a Project Card is created, edited, moved, converted to an issue, or deleted. |
 | project_column | 50 | Any time a Project Column is created, edited, moved, or deleted. |
 | project | 1000 | Any time a Project is created, edited, closed, reopened, or deleted. |
-| public | 10000 Any time a Repository changes from private to public. |
+| public | 10000 | Any time a Repository changes from private to public. |
 | pull_request_review_comment | 250 | Any time a comment on a pull request's unified diff is created, edited, or deleted (in the Files Changed tab). |
 | pull_request_review | 100 | Any time a pull request review is submitted, edited, or dismissed.|
 | pull_request | 1000 | Any time a pull request is assigned, unassigned, labeled, unlabeled, opened, edited, closed, reopened, or synchronized (updated due to a new push in the branch that the pull request is tracking). Also any time a pull request review is requested, or a review request is removed. |
 | push | 1000 | Any Git push to a Repository, including editing tags or branches. Commits via API actions that update references are also counted. This is the default event. |
-| repository | 2500 | Any time a Repository is created, deleted (organization hooks only), made public, or made private.
-release 5000 Any time a Release is published in a Repository. |
+| repository | 2500 | Any time a Repository is created, deleted (organization hooks only), made public, or made private. |
+| release | 5000 | Any time a Release is published in a Repository. |
 | status | 200 | Any time a Repository has a status update from the API |
 | team | 2000| Any time a team is created, deleted, modified, or added to or removed from a repository. Organization hooks only |
 | team_add | 2000 | Any time a team is added or modified on a Repository.|
