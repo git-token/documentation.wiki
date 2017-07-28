@@ -1,6 +1,6 @@
 GitToken software issues Ethereum tokens whenever a valid GitHub web hook event is received. The following table provides the default token reward values that are associated with each GitHub web hook event.
 
-NOTE: The following reward values are subject to change.
+NOTE: The following reward values are subject to change; We are still modeling token distributions and running [simulated and live tests](https://gittoken.org/). Please refer to the [GitToken.sol contract](https://github.com/git-token/contracts/blob/master/contracts/GitToken.sol) for the current default values.
 
 |Event | Reward Value | Description |
 |---|---|---|
