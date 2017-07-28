@@ -11,7 +11,7 @@ NOTE: The following reward values are subject to change; We are still modeling t
 | deployment | 5000 | Any time a Repository has a new deployment created from the API. |
 | deployment_status | 100 | Any time a deployment for a Repository has a status update from the API. |
 | fork | 5000 | Any time a Repository is forked. |
-| gollum | 250 | Any time a Wiki page is updated. |
+| gollum | 100 | Any time a Wiki page is updated. |
 |installation | 250 | Any time a GitHub App is installed or uninstalled. |
 | installation_repositories | 1000 | Any time a repository is added or removed from an installation. |
 | issue_comment | 250 | Any time a comment on an issue is created, edited, or deleted. |
@@ -37,3 +37,4 @@ NOTE: The following reward values are subject to change; We are still modeling t
 | status | 200 | Any time a Repository has a status update from the API |
 | team | 2000| Any time a team is created, deleted, modified, or added to or removed from a repository. Organization hooks only |
 | team_add | 2000 | Any time a team is added or modified on a Repository.|
+| watch | 100 | Any time a User stars a Repository.|
