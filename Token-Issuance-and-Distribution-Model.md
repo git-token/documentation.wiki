@@ -1,4 +1,12 @@
-GitToken software issues Ethereum tokens whenever a valid GitHub web hook event is received. The following table provides the default token reward values that are associated with each GitHub web hook event.
+GitToken software issues Ethereum tokens whenever a valid GitHub web hook event is received.
+
+## Token Supply & Inflation
+
+
+
+## Token Distribution
+
+The amount of tokens issued and distributed corresponds to the type of contribution made to the GitHub repository. The following table provides the default token reward values that are associated with each GitHub web hook event.
 
 NOTE: The following reward values are subject to change; We are still modeling token distributions and running [simulated and live tests](https://gittoken.org/). Please refer to the [GitToken.sol contract](https://github.com/git-token/contracts/blob/master/contracts/GitToken.sol#L38) for the current default values.
 
