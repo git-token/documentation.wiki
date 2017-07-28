@@ -2,7 +2,11 @@ GitToken software issues Ethereum tokens whenever a valid GitHub web hook event 
 
 ## Token Supply & Inflation
 
-All GitToken contracts are created with an initial supply of zero (0) tokens. Tokens are issued and distributed via the `rewardContributor()` and `_rewardContributor()`
+All GitToken contracts are created with an initial supply of zero (0) tokens.
+
+## Token Distribution
+
+Tokens are issued and distributed via the [`rewardContributor()`](https://github.com/git-token/contracts/blob/master/contracts/GitToken.sol#L235) and [`_rewardContributor()`](https://github.com/git-token/contracts/blob/master/contracts/GitTokenLib.sol#L55) contract methods
 
 ```solidity
 function rewardContributor(
@@ -59,8 +63,6 @@ function _rewardContributor (
   }
 }
 ```
-
-## Token Distribution
 
 The amount of tokens issued and distributed corresponds to the type of contribution made to the GitHub repository. The following table provides the default token reward values that are associated with each GitHub web hook event.
 
