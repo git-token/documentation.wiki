@@ -1,14 +1,72 @@
-GitToken software issues Ethereum tokens whenever a valid GitHub web hook event is received.
+GitToken software issues Ethereum tokens whenever a valid GitHub web hook event is received, corresponding to a contribution made toward a GitHub organization.
 
 ## Token Supply & Inflation
 
+All GitToken contracts are created with an initial supply of zero (0) tokens. Tokens are issued and distributed via the `rewardContributor()` and `_rewardContributor()`
 
+```solidity
+function rewardContributor(
+  string _username,
+  string _rewardType,
+  uint _rewardBonus,
+  uint _reservedValue,
+  string _deliveryID
+) onlyOwner public returns (bool) {
+  if(!gittoken._rewardContributor(
+    _username,
+    _rewardType,
+    _rewardBonus,
+    _reservedValue,
+    _deliveryID
+  )) {
+    throw;
+  } else {
+    address _contributor = gittoken.contributorAddresses[_username];
+    uint _value = gittoken.rewardValues[_rewardType].add(_rewardBonus);
+    Contribution(_contributor, _username, _value, _reservedValue, now, _rewardType);
+    return true;
+  }
+}
+```
+```solidity
+function _rewardContributor (
+  Data storage self,
+  string _username,
+  string _rewardType,
+  uint _rewardBonus,
+  uint _reservedValue,
+  string _deliveryID
+) internal returns (bool) {
+  uint _value = self.rewardValues[_rewardType].add(_rewardBonus);
+  address _contributor = self.contributorAddresses[_username];
+
+  if(_value == 0) {
+    throw;
+  } else if (self.receivedDelivery[_deliveryID] == true) {
+    throw;
+  } else {
+    self.totalSupply = self.totalSupply.add(_value).add(_reservedValue);
+    self.balances[address(this)] = self.balances[address(this)].add(_reservedValue);
+
+    if (_contributor == 0x0){
+      self.unclaimedRewards[_username] = self.unclaimedRewards[_username].add(_value);
+    } else {
+      self.balances[_contributor] = self.balances[_contributor].add(_value);
+    }
+
+    self.receivedDelivery[_deliveryID] = true;
+    return true;
+  }
+}
+```
 
 ## Token Distribution
 
 The amount of tokens issued and distributed corresponds to the type of contribution made to the GitHub repository. The following table provides the default token reward values that are associated with each GitHub web hook event.
 
 NOTE: The following reward values are subject to change; We are still modeling token distributions and running [simulated and live tests](https://gittoken.org/). Please refer to the [GitToken.sol contract](https://github.com/git-token/contracts/blob/master/contracts/GitToken.sol#L38) for the current default values.
+
+
 
 |Event | Reward Value | Description |
 |---|---|---|
