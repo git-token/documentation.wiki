@@ -24,6 +24,7 @@ NOTE: The following reward values are subject to change; We are still modeling t
 | organization | 1000 | Any time a user is added, removed, or invited to an Organization. Organization hooks only. |
 | org_block | 0 | Any time an organization blocks or unblocks a user. Organization hooks only. |
 | page_build | 500 | Any time a Pages site is built or results in a failed build. |
+| ping | 2500 | Any time a web hook is configured. |
 | project_card | 250 | Any time a Project Card is created, edited, moved, converted to an issue, or deleted. |
 | project_column | 50 | Any time a Project Column is created, edited, moved, or deleted. |
 | project | 1000 | Any time a Project is created, edited, closed, reopened, or deleted. |
