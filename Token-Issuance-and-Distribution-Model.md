@@ -2,7 +2,11 @@ GitToken software issues Ethereum tokens whenever a valid GitHub web hook event 
 
 ## Token Supply & Inflation
 
-All GitToken contracts are created with an initial supply of zero (0) tokens.
+All GitToken contracts are created with an initial supply of zero `0` tokens. Upon each valid contribution, the total supply of the tokens issued increases, relative to the contribution type and corresponding reward value.
+
+Consequently, the GitToken token issuance and distribution model is continuous; and therefore its supply is inflationary.
+
+Inflationary forces are strongest when the rate of supply increases faster than the real output of the what the per unit value represents.
 
 ## Token Distribution
 
