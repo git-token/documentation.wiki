@@ -4,11 +4,45 @@ GitToken software issues Ethereum tokens whenever a valid GitHub web hook event 
 
 All GitToken contracts are created with an initial supply of zero `0` tokens. Upon each valid contribution, the total supply of the tokens issued increases, relative to the contribution type and corresponding reward value.
 
-Consequently, the GitToken token issuance and distribution model is continuous; and therefore its supply is inflationary.
+Additionally, given special events such as adding a new member to an organization or reaching a milestone, a reserved supply of tokens is created. The purpose of the reserve supply is to allocate a supply of tokens for auction. The auctioning of these tokens is controlled by the GitToken contract given pre-defined schedule(s). These schedules may be organized by the contributors of the project through vote, or default to the GitToken software to correspond to future events and conditional clauses.
 
-Inflationary forces are strongest when the rate of supply increases faster than the real output of the what the per unit value represents.
+Consequently, the GitToken token issuance and distribution model is continuous; and therefore its supply is inflationary. Inflationary forces are strongest when the rate of supply increases faster than the real output of the per unit value. This may occur when tokens are issued for events that have not been realized or hold intangible value.
+
+For example, issuing tokens for `watch` events is probably the least difficult or easiest way to earn GitToken tokens; simply click the `Star` repository button on a GitToken enabled GitHub repository.
+
+This event may hold intangible value as it may represent future word of mouth marketing or other channels of connection. However, it may also become an attack surface, if the frequency of watch events is abnormally high relative to the frequency of other contribution events.
+
+To mitigate this scenario and control the rate of token supply increase for intangible events, the GitToken default reward values of these intangible events are relatively smaller compared to events representing tangible value, like commit and pull request events. For example, `watch` events earn issue `100` tokens by default.
+
+### Setting Custom Reward Values
+
+For certain projects it may make sense to change the default reward values for contribution events.
+
+While this is technically allowed by the GitToken contract using the [`setRewardValue()`](https://github.com/git-token/contracts/blob/master/contracts/GitToken.sol#L207) method, it is encouraged to consider the impact of setting arbitrary reward values for events, and consider the ramifications of such reward values in the context of the goals and mission of the project.
+
+```solidity
+function setRewardValue(
+  uint256 _rewardValue,
+  string _rewardType
+) onlyOwner public returns (bool) {
+  gittoken.rewardValues[_rewardType] = _rewardValue;
+  return true;
+}
+```
+
+### Modeling Inflation
+
+In the context of GitToken tokens, The purchasing power, or exchange rate, of each token should factor in the rate of change of the token supply. Discovery of this nominal valuation is determined by the market and likely includes additional weighted factors not covered in the following models.
+
+
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=\\&space;Let&space;\\\\&space;Rv&space;=&space;\textrm{Reward&space;Value}&space;=&space;\mathbb{N}\left&space;\{&space;\right.0,1,2,3,...\left.&space;\right&space;\}&space;\\&space;Rb&space;=&space;\textrm{Reward&space;Bonus}&space;=&space;\mathbb{N}\left&space;\{&space;\right.0,1,2,3,...\left.&space;\right&space;\}&space;\\&space;RSv&space;=&space;\textrm{Reserved&space;Value}&space;=&space;\mathbb{N}\left&space;\{&space;\right.0,1,2,3,...\left.&space;\right&space;\}&space;\\\\&space;s_{n}&space;=&space;\textrm{Initial&space;Token&space;Supply}&space;=&space;\mathbb{N}\left&space;\{&space;\right.0,1,2,3,...\left.&space;\right&space;\}\\&space;s'_{n}&space;=&space;\textrm{Ending&space;Token&space;Supply}&space;=&space;\sum_{n=1}^{\infty}Rv_{n}&plus;Rb_{n}&plus;RSv_{n}&space;\\&space;s_{n}\subseteq&space;s'_{n}&space;\textrm{where&space;n}\ne0&space;\\\\&space;s_{r_{n}}&space;=&space;\textrm{Periodic&space;Rate&space;of&space;Supply&space;Increase}&space;=&space;\frac{s_{n}}{s'_{n&plus;1}}&space;-&space;1&space;\\\\" target="_blank"><img src="https://latex.codecogs.com/svg.latex?\\&space;Let&space;\\\\&space;Rv&space;=&space;\textrm{Reward&space;Value}&space;=&space;\mathbb{N}\left&space;\{&space;\right.0,1,2,3,...\left.&space;\right&space;\}&space;\\&space;Rb&space;=&space;\textrm{Reward&space;Bonus}&space;=&space;\mathbb{N}\left&space;\{&space;\right.0,1,2,3,...\left.&space;\right&space;\}&space;\\&space;RSv&space;=&space;\textrm{Reserved&space;Value}&space;=&space;\mathbb{N}\left&space;\{&space;\right.0,1,2,3,...\left.&space;\right&space;\}&space;\\\\&space;s_{n}&space;=&space;\textrm{Initial&space;Token&space;Supply}&space;=&space;\mathbb{N}\left&space;\{&space;\right.0,1,2,3,...\left.&space;\right&space;\}\\&space;s'_{n}&space;=&space;\textrm{Ending&space;Token&space;Supply}&space;=&space;\sum_{n=1}^{\infty}Rv_{n}&plus;Rb_{n}&plus;RSv_{n}&space;\\&space;s_{n}\subseteq&space;s'_{n}&space;\textrm{where&space;n}\ne0&space;\\\\&space;s_{r_{n}}&space;=&space;\textrm{Periodic&space;Rate&space;of&space;Supply&space;Increase}&space;=&space;\frac{s_{n}}{s'_{n&plus;1}}&space;-&space;1&space;\\\\" title="\\ Let \\\\ Rv = \textrm{Reward Value} = \mathbb{N}\left \{ \right.0,1,2,3,...\left. \right \} \\ Rb = \textrm{Reward Bonus} = \mathbb{N}\left \{ \right.0,1,2,3,...\left. \right \} \\ RSv = \textrm{Reserved Value} = \mathbb{N}\left \{ \right.0,1,2,3,...\left. \right \} \\\\ s_{n} = \textrm{Initial Token Supply} = \mathbb{N}\left \{ \right.0,1,2,3,...\left. \right \}\\ s'_{n} = \textrm{Ending Token Supply} = \sum_{n=1}^{\infty}Rv_{n}+Rb_{n}+RSv_{n} \\ s_{n}\subseteq s'_{n} \textrm{where n}\ne0 \\\\ s_{r_{n}} = \textrm{Periodic Rate of Supply Increase} = \frac{s_{n}}{s'_{n+1}} - 1 \\\\" /></a>
+
+
 
 ## Token Distribution
+
+### Reward Values
 
 Tokens are issued and distributed via the [`rewardContributor()`](https://github.com/git-token/contracts/blob/master/contracts/GitToken.sol#L235) and [`_rewardContributor()`](https://github.com/git-token/contracts/blob/master/contracts/GitTokenLib.sol#L55) contract methods
 
@@ -16,21 +50,16 @@ Tokens are issued and distributed via the [`rewardContributor()`](https://github
 function rewardContributor(
   string _username,
   string _rewardType,
+  string _reservedType,
   uint _rewardBonus,
-  uint _reservedValue,
   string _deliveryID
 ) onlyOwner public returns (bool) {
-  if(!gittoken._rewardContributor(
-    _username,
-    _rewardType,
-    _rewardBonus,
-    _reservedValue,
-    _deliveryID
-  )) {
+  if(!gittoken._rewardContributor(_username, _rewardType, _reservedType, _rewardBonus, _deliveryID)) {
     throw;
   } else {
     address _contributor = gittoken.contributorAddresses[_username];
     uint _value = gittoken.rewardValues[_rewardType].add(_rewardBonus);
+    uint _reservedValue = gittoken.reservedValues[_rewardType][_reservedType];
     Contribution(_contributor, _username, _value, _reservedValue, now, _rewardType);
     return true;
   }
@@ -41,11 +70,12 @@ function _rewardContributor (
   Data storage self,
   string _username,
   string _rewardType,
+  string _reservedType,
   uint _rewardBonus,
-  uint _reservedValue,
   string _deliveryID
 ) internal returns (bool) {
   uint _value = self.rewardValues[_rewardType].add(_rewardBonus);
+  uint _reservedValue = self.reservedValues[_rewardType][_reservedType];
   address _contributor = self.contributorAddresses[_username];
 
   if(_value == 0) {
@@ -111,3 +141,7 @@ NOTE: The following reward values are subject to change; We are still modeling t
 | team | 2000| Any time a team is created, deleted, modified, or added to or removed from a repository. Organization hooks only |
 | team_add | 2000 | Any time a team is added or modified on a Repository.|
 | watch | 100 | Any time a User stars a Repository.|
+
+### Reward Bonuses
+
+### Reserved Supply Values
