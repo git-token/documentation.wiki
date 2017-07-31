@@ -1,10 +1,10 @@
-GitToken software issues Ethereum tokens whenever a valid GitHub web hook event is received, corresponding to a contribution made toward a GitHub organization.
+GitToken software issues Ethereum tokens whenever a valid GitHub web hook event is received corresponding to a contribution made toward a GitHub organization.
 
 ## Token Supply & Inflation
 
 All GitToken contracts are created with an initial supply of zero `0` tokens. Upon each valid contribution, the total supply of the tokens issued increases, relative to the contribution type and corresponding reward value.
 
-Additionally, given special events such as adding a new member to an organization or reaching a milestone, a reserved supply of tokens is created. The purpose of the reserve supply is to allocate a supply of tokens for auction. The auctioning of these tokens is controlled by the GitToken contract given pre-defined schedule(s). These schedules may be organized by the contributors of the project through vote, or default to the GitToken software to correspond to future events and conditional clauses.
+Additionally, given special events, such as adding a new member to an organization or reaching a milestone, a reserved supply of tokens is created. The purpose of the reserve supply is to allocate a supply of tokens for auction. The auctioning of these tokens is controlled by the GitToken contract given pre-defined schedule(s). These schedules may be organized by the contributors of the project through vote, or default to the GitToken software to correspond to future events and conditions.
 
 Consequently, the GitToken token issuance and distribution model is continuous; and therefore its supply is inflationary. Inflationary forces are strongest when the rate of supply increases faster than the real output of the per unit value. This may occur when tokens are issued for events that have not been realized or hold intangible value.
 
@@ -18,7 +18,7 @@ To mitigate this scenario and control the rate of token supply increase for inta
 
 For certain projects it may make sense to change the default reward values for contribution events.
 
-While this is technically allowed by the GitToken contract using the [`setRewardValue()`](https://github.com/git-token/contracts/blob/master/contracts/GitToken.sol#L207) method, it is encouraged to consider the impact of setting arbitrary reward values for events, and consider the ramifications of such reward values in the context of the goals and mission of the project.
+While this is technically allowed by the GitToken contract using the [`setRewardValue()`](https://github.com/git-token/contracts/blob/master/contracts/GitToken.sol#L207)and [`setReservedValue()`]() methods, it is encouraged to consider the impact of setting arbitrary reward values for events, and consider the ramifications of such reward values in the context of the goals and mission of the project before changing the default values.
 
 ```solidity
 function setRewardValue(
@@ -26,17 +26,26 @@ function setRewardValue(
   string _rewardType
 ) onlyOwner public returns (bool) {
   gittoken.rewardValues[_rewardType] = _rewardValue;
+  RewardValueSet(_rewardType, '', _rewardValue, now);
+  return true;
+}
+
+function setReservedValue(
+  uint256 _reservedValue,
+  string _rewardType,
+  string _reservedType
+) onlyOwner public returns (bool) {
+  gittoken.reservedValues[_rewardType][_reservedType] = _reservedValue;
+  RewardValueSet(_rewardType, _reservedType, _reservedValue, now);
   return true;
 }
 ```
 
-### Modeling Inflation
+### Modeling Inflation Rate
 
-In the context of GitToken tokens, The purchasing power, or exchange rate, of each token should factor in the rate of change of the token supply. Discovery of this nominal valuation is determined by the market and likely includes additional weighted factors not covered in the following models.
+In the context of GitToken tokens, The purchasing power, or exchange rate, of each token should factor in the rate of change of the token supply.
 
-
-
-<a href="https://www.codecogs.com/eqnedit.php?latex=\\&space;Let&space;\\\\&space;Rv&space;=&space;\textrm{Reward&space;Value}&space;=&space;\mathbb{N}\left&space;\{&space;\right.0,1,2,3,...\left.&space;\right&space;\}&space;\\&space;Rb&space;=&space;\textrm{Reward&space;Bonus}&space;=&space;\mathbb{N}\left&space;\{&space;\right.0,1,2,3,...\left.&space;\right&space;\}&space;\\&space;RSv&space;=&space;\textrm{Reserved&space;Value}&space;=&space;\mathbb{N}\left&space;\{&space;\right.0,1,2,3,...\left.&space;\right&space;\}&space;\\\\&space;s_{n}&space;=&space;\textrm{Initial&space;Token&space;Supply}&space;=&space;\mathbb{N}\left&space;\{&space;\right.0,1,2,3,...\left.&space;\right&space;\}\\&space;s'_{n}&space;=&space;\textrm{Ending&space;Token&space;Supply}&space;=&space;\sum_{n=1}^{\infty}Rv_{n}&plus;Rb_{n}&plus;RSv_{n}&space;\\&space;s_{n}\subseteq&space;s'_{n}&space;\textrm{where&space;n}\ne0&space;\\\\&space;s_{r_{n}}&space;=&space;\textrm{Periodic&space;Rate&space;of&space;Supply&space;Increase}&space;=&space;\frac{s_{n}}{s'_{n&plus;1}}&space;-&space;1&space;\\\\" target="_blank"><img src="https://latex.codecogs.com/svg.latex?\\&space;Let&space;\\\\&space;Rv&space;=&space;\textrm{Reward&space;Value}&space;=&space;\mathbb{N}\left&space;\{&space;\right.0,1,2,3,...\left.&space;\right&space;\}&space;\\&space;Rb&space;=&space;\textrm{Reward&space;Bonus}&space;=&space;\mathbb{N}\left&space;\{&space;\right.0,1,2,3,...\left.&space;\right&space;\}&space;\\&space;RSv&space;=&space;\textrm{Reserved&space;Value}&space;=&space;\mathbb{N}\left&space;\{&space;\right.0,1,2,3,...\left.&space;\right&space;\}&space;\\\\&space;s_{n}&space;=&space;\textrm{Initial&space;Token&space;Supply}&space;=&space;\mathbb{N}\left&space;\{&space;\right.0,1,2,3,...\left.&space;\right&space;\}\\&space;s'_{n}&space;=&space;\textrm{Ending&space;Token&space;Supply}&space;=&space;\sum_{n=1}^{\infty}Rv_{n}&plus;Rb_{n}&plus;RSv_{n}&space;\\&space;s_{n}\subseteq&space;s'_{n}&space;\textrm{where&space;n}\ne0&space;\\\\&space;s_{r_{n}}&space;=&space;\textrm{Periodic&space;Rate&space;of&space;Supply&space;Increase}&space;=&space;\frac{s_{n}}{s'_{n&plus;1}}&space;-&space;1&space;\\\\" title="\\ Let \\\\ Rv = \textrm{Reward Value} = \mathbb{N}\left \{ \right.0,1,2,3,...\left. \right \} \\ Rb = \textrm{Reward Bonus} = \mathbb{N}\left \{ \right.0,1,2,3,...\left. \right \} \\ RSv = \textrm{Reserved Value} = \mathbb{N}\left \{ \right.0,1,2,3,...\left. \right \} \\\\ s_{n} = \textrm{Initial Token Supply} = \mathbb{N}\left \{ \right.0,1,2,3,...\left. \right \}\\ s'_{n} = \textrm{Ending Token Supply} = \sum_{n=1}^{\infty}Rv_{n}+Rb_{n}+RSv_{n} \\ s_{n}\subseteq s'_{n} \textrm{where n}\ne0 \\\\ s_{r_{n}} = \textrm{Periodic Rate of Supply Increase} = \frac{s_{n}}{s'_{n+1}} - 1 \\\\" /></a>
+<a href="https://www.codecogs.com/eqnedit.php?latex=\\&space;Rv&space;=&space;\textrm{Reward&space;Value}&space;=&space;\mathbb{N}\left&space;\{&space;\right.0,1,2,3,...\left.&space;\right&space;\}&space;\\&space;Rb&space;=&space;\textrm{Reward&space;Bonus}&space;=&space;\mathbb{N}\left&space;\{&space;\right.0,1,2,3,...\left.&space;\right&space;\}&space;\\&space;RSv&space;=&space;\textrm{Reserved&space;Supply&space;Value}&space;=&space;\mathbb{N}\left&space;\{&space;\right.0,1,2,3,...\left.&space;\right&space;\}&space;\\\\&space;_{n}&space;=&space;\textrm{Contribution&space;Event&space;Nonce}&space;\\&space;s_{n}\subseteq&space;s'_{n}&space;\textrm{where&space;}_{n}\ne0&space;\\\\&space;s_{n}&space;=&space;\textrm{Initial&space;Token&space;Supply}&space;=&space;\mathbb{N}\left&space;\{&space;\right.0,1,2,3,...\left.&space;\right&space;\}\\&space;s'_{n}&space;=&space;\textrm{Ending&space;Token&space;Supply}&space;=&space;\sum_{n=1}^{\infty}Rv_{n}&plus;Rb_{n}&plus;RSv_{n}&space;\\&space;\Delta{s_{n_{r}}}&space;=&space;\textrm{Periodic&space;Rate&space;of&space;Supply&space;Change}&space;=&space;\frac{s_{n}}{s'_{n&plus;1}}&space;-&space;1&space;\\\\&space;s_{r_{Gavg}}&space;=&space;\textrm{Geometric&space;Average&space;Rate&space;of&space;Supply&space;Change}&space;=&space;\prod_{n=1}^{\infty}(1&plus;\Delta{s_{n_{r}}})^{1-n}-1" target="_blank"><img src="https://latex.codecogs.com/svg.latex?\\&space;Rv&space;=&space;\textrm{Reward&space;Value}&space;=&space;\mathbb{N}\left&space;\{&space;\right.0,1,2,3,...\left.&space;\right&space;\}&space;\\&space;Rb&space;=&space;\textrm{Reward&space;Bonus}&space;=&space;\mathbb{N}\left&space;\{&space;\right.0,1,2,3,...\left.&space;\right&space;\}&space;\\&space;RSv&space;=&space;\textrm{Reserved&space;Supply&space;Value}&space;=&space;\mathbb{N}\left&space;\{&space;\right.0,1,2,3,...\left.&space;\right&space;\}&space;\\\\&space;_{n}&space;=&space;\textrm{Contribution&space;Event&space;Nonce}&space;\\&space;s_{n}\subseteq&space;s'_{n}&space;\textrm{where&space;}_{n}\ne0&space;\\\\&space;s_{n}&space;=&space;\textrm{Initial&space;Token&space;Supply}&space;=&space;\mathbb{N}\left&space;\{&space;\right.0,1,2,3,...\left.&space;\right&space;\}\\&space;s'_{n}&space;=&space;\textrm{Ending&space;Token&space;Supply}&space;=&space;\sum_{n=1}^{\infty}Rv_{n}&plus;Rb_{n}&plus;RSv_{n}&space;\\&space;\Delta{s_{n_{r}}}&space;=&space;\textrm{Periodic&space;Rate&space;of&space;Supply&space;Change}&space;=&space;\frac{s_{n}}{s'_{n&plus;1}}&space;-&space;1&space;\\\\&space;s_{r_{Gavg}}&space;=&space;\textrm{Geometric&space;Average&space;Rate&space;of&space;Supply&space;Change}&space;=&space;\prod_{n=1}^{\infty}(1&plus;\Delta{s_{n_{r}}})^{1-n}-1" title="\\ Rv = \textrm{Reward Value} = \mathbb{N}\left \{ \right.0,1,2,3,...\left. \right \} \\ Rb = \textrm{Reward Bonus} = \mathbb{N}\left \{ \right.0,1,2,3,...\left. \right \} \\ RSv = \textrm{Reserved Supply Value} = \mathbb{N}\left \{ \right.0,1,2,3,...\left. \right \} \\\\ _{n} = \textrm{Contribution Event Nonce} \\ s_{n}\subseteq s'_{n} \textrm{where }_{n}\ne0 \\\\ s_{n} = \textrm{Initial Token Supply} = \mathbb{N}\left \{ \right.0,1,2,3,...\left. \right \}\\ s'_{n} = \textrm{Ending Token Supply} = \sum_{n=1}^{\infty}Rv_{n}+Rb_{n}+RSv_{n} \\ \Delta{s_{n_{r}}} = \textrm{Periodic Rate of Supply Change} = \frac{s_{n}}{s'_{n+1}} - 1 \\\\ s_{r_{Gavg}} = \textrm{Geometric Average Rate of Supply Change} = \prod_{n=1}^{\infty}(1+\Delta{s_{n_{r}}})^{1-n}-1" /></a>
 
 
 
