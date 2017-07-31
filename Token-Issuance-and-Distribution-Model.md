@@ -54,7 +54,9 @@ In the context of GitToken tokens, the purchasing power, or exchange rate, of th
 
 #### Monitoring Token Supply Rates of Change
 
-The GitToken software does not target a rate of change in the token supply or an inflation rate. However,
+The GitToken software does not target a rate of change in the token supply or an inflation rate. However, as a project matures, the rate of change in the token supply should become stable.
+
+Short-terms "jumps" or "spikes" in the rate of change of the token supply may indicate changes in the projects' organization, reward values, or other meaningful events. 
 
 ## Token Distribution
 
