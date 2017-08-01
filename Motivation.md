@@ -24,13 +24,15 @@ So how can we help resolve these issues and restore balance to the open source u
 
 ## **Introducing GitToken**
 
-GitToken is the first in a series of projects aimed at improving the way open source projects are managed and contributors are rewarded by:
+GitToken is the first in a series of projects aimed at improving the way open source projects are managed and contributors are rewarded. GitToken leverages GitHub and the Ethereum blockchain to allow any GitHub organization to:
 
-1) Allowing organizations to monitor projects and provide tangible performance metrics for repositories that can be tied to a nominally represented value for each token.
+1) Monitor its projects and view tangible performance metrics for associated repositories
 
-2) Providing a method for projects to incentivize open source collaboration and raise funding for their contributions by issuing tokens that are directly associated with the work that is being done on the project.
+2) Incentivize open source collaboration and raise funding for their contributions by issuing tokens that are directly associated with the work that is being done on the project.
 
-3) Offering access to secondary markets for contributors to swap tokens amongst other open source projects using the protocol.
+3) Offer instant liquidity for contributors through a secondary market for open source project tokens.
 
 **By leveraging GitHub and the Ethereum blockchain GitToken aims to make it easy for the open source community to crowdfund their projects while ensuring that funds are used to produce real code.**
+
+Want to learn more? The rest of this wiki will describe in detail how the GitToken system works. If you have any questions or suggestions along the way, feel free to submit an issue. This is an open source project after all.
 
