@@ -14,7 +14,7 @@ Nearly all of the software we use (and often take for granted) today makes use o
 
 4) **Stand on the shoulders of giants**: 
 
-## **The Challenges of Managing Open Source Projects**
+## **Outstanding Challenges in Managing Open Source Projects**
 
 Despite the massive growth in the creation of and contribution to open source projects and the realization that process for managing these contributions is still relatively informal. According to the 2016 Future of Open Source survey:
 
