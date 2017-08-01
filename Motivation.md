@@ -1,4 +1,6 @@
-## **Motivation**
+# **Motivation**
+
+## The Rise of Open Source
 
 Nearly all of the software we use (and often take for granted) today makes use of some part of the wide body of open source software built up continuously since at least the 1970s. Though the case for open source was traditionally disregarded in favor of closed source licensing models, building and contributing to open source is now the default. In fact, the general consensus is that if you’re not contributing to and building off of open source, you’re behind the curve. It’s no wonder then that a majority of companies (>67%) are actively encouraging developers to engage in and contribute to open source projects. And really, who would have guessed in 1998 that of the over 330,000 organizations with employees contributing to open source projects on GitHub Microsoft would be the largest.
 
@@ -8,4 +10,27 @@ Nearly all of the software we use (and often take for granted) today makes use o
 
 2)
 
+## **The Challenges of Managing Open Source Projects**
+
+Despite the massive growth in the creation of and contribution to open source projects and the realization that process for managing these contributions is still relatively informal. According to the 2016 Future of Open Source survey:
+
+* 50 percent of companies have no formal policy for selecting and approving open source code.
+* 47 percent of companies don’t have formal processes in place to track open source code, limiting their visibility into their open source and therefore their ability to control it.
+* More than one-third of companies have no process for identifying, tracking or remediating known open source vulnerabilities.
+
+Worse, even the best managed open source projects have no immediate way to incentivize contributors even as new funding accrues to them. This often leads to just a few core developers doing the majority of the work on a given open source project, undermining the spirit of the open source movement and in many cases causing the project to stagnate.
+
+So how can we help resolve these issues and restore balance to the open source universe?
+
+## **Introducing GitToken**
+
+GitToken is the first in a series of projects aimed at improving the way open source projects are managed and contributors are rewarded by:
+
+1) Allowing organizations to monitor projects and provide tangible performance metrics for repositories that can be tied to a nominally represented value for each token.
+
+2) Providing a method for projects to incentivize open source collaboration and raise funding for their contributions by issuing tokens that are directly associated with the work that is being done on the project.
+
+3) Offering access to secondary markets for contributors to swap tokens amongst other open source projects using the protocol.
+
+**By leveraging GitHub and the Ethereum blockchain GitToken aims to make it easy for the open source community to crowdfund their projects while ensuring that funds are used to produce real code.**
 
