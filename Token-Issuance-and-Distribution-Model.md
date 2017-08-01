@@ -163,9 +163,3 @@ NOTE: The following reward values are subject to change; We are still modeling t
 ### Reward Bonuses
 
 ### Reserved Supply Values
-
-
-
-| rewardType | count | percentOfTotal |
-|------------|-------|----------------|
-| push       |     1 |            100 |
