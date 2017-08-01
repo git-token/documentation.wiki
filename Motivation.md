@@ -8,7 +8,11 @@ Nearly all of the software we use (and often take for granted) today makes use o
 
 1) [**Linus's Law**](https://en.wikipedia.org/wiki/Linus%27s_Law): Given enough eyeballs, all bugs are shallow. Open source projects can leverage the power of the crowd to find and fix bugs before they become critical vulnerabilities.
 
-2)
+2) **Proof of Code**: Closed source software relies on trust in a centralized party. If that party decides to act maliciously, whether that means building its software to cheat at chess or drain your bank account, you may not find out before it's too late. Although ownership of GitHub repositories is still centralized, transparency brings with it accountability.
+
+3) **Enforce code quality and development best practices**: While large centralized organizations can still stumble into bureaucracy and survive, open source projects cannot. That's why the vast majority of distributed open source projects by necessity follow some electronic, asynchronous, and lock-free workflow like Git to enforce code quality and accelerate development time through an agile approach (I apologize for the buzzwords above, but they really are relevant here). These workflows also provide a natural way to review the progress made on a given project and ensure that it's meeting its stated milestones.
+
+4) **Stand on the shoulders of giants**: 
 
 ## **The Challenges of Managing Open Source Projects**
 
@@ -26,7 +30,7 @@ So how can we help resolve these issues and restore balance to the open source u
 
 GitToken is the first in a series of projects aimed at improving the way open source projects are managed and contributors are rewarded. GitToken leverages GitHub and the Ethereum blockchain to allow any GitHub organization to:
 
-1) Monitor its projects and view tangible performance metrics for associated repositories
+1) Monitor its projects and view tangible performance metrics for associated repositories.
 
 2) Incentivize open source collaboration and raise funding for their contributions by issuing tokens that are directly associated with the work that is being done on the project.
 
