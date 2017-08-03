@@ -12,9 +12,9 @@ Nearly all of the software we use (and often take for granted) today makes use o
 
 3) **Enforce code quality and development best practices**: While large centralized organizations can still stumble into bureaucracy and survive, open source projects cannot. That's why the vast majority of distributed open source projects by necessity follow some electronic, asynchronous, and lock-free workflow like Git to enforce code quality and accelerate development time through an agile approach (I apologize for the buzzwords above, but they really are relevant here). These workflows also provide a natural way to review the progress made on a given project and ensure that it's meeting its stated milestones.
 
-4) **Stand on the shoulders of giants**: 
+4) **Stand on the shoulders of giants**: Need a [camera](https://github.com/lwansbrough/react-native-camera) for your React Native app? There's an open source component for that. As the software world continues to embrace micro-service architectures the ability to grab the pieces you need to bring your project to life is invaluable.
 
-## **Outstanding Challenges in Managing Open Source Projects**
+## **The Challenge of Managing Open Source Projects**
 
 Despite the massive growth in the creation of and contribution to open source projects and the realization that process for managing these contributions is still relatively informal. According to the 2016 Future of Open Source survey:
 
