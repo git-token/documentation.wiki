@@ -28,9 +28,9 @@ That’s it! You should now understand the basics of one of the most popular Git
 
 ## Other Considerations 
 
-* Tagging. Git allows you to create ‘checkpoints’ in the history of your repository through history as important. In the feature branch workflow you should typically tag any completed feature branch.
-* Issues. Issues are a way to track tasks, features, or bugs.Creating and managing issues on GitHub is an art. Fortunately there are some great tools like [git-labelmaker](https://github.com/himynameisdave/git-labelmaker) that can help you become a better artist. If you find that your issues are still disorganized, creating milestones is a great way to group them together under a specific project, feature, or time period (e.g. August Sprint).
-* Project Cards. Project cards are another way to organize your issues, pull requests, and notes. When an issue is closed or a pull request is merged, the associated card will automatically be crossed out. While project cards aren’t necessary, they can help you keep better track of your long term roadmap if you’re not already using alternatives like Trello.
+* **Tagging.** Git allows you to create ‘checkpoints’ in the history of your repository through history as important. In the feature branch workflow you should typically tag any completed feature branch.
+* **Issues.** Issues are a way to track tasks, features, or bugs.Creating and managing issues on GitHub is an art. Fortunately there are some great tools like [git-labelmaker](https://github.com/himynameisdave/git-labelmaker) that can help you become a better artist. If you find that your issues are still disorganized, creating milestones is a great way to group them together under a specific project, feature, or time period (e.g. August Sprint).
+* **Project Cards.** Project cards are another way to organize your issues, pull requests, and notes. When an issue is closed or a pull request is merged, the associated card will automatically be crossed out. While project cards aren’t necessary, they can help you keep better track of your long term roadmap if you’re not already using alternatives like Trello.
 
 ## Other GitHub Tools
 
