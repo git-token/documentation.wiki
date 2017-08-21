@@ -4,7 +4,7 @@ Git and GitHub allow teams to work independently yet collaboratively on software
 
 ### 1) Make a New Branch
 
-Branching is a way to save you from trying to repair terrible, terrible application breaking changes you made at 1:00am on a Friday night. To that end, every repository should have at least two branches - a development branch and a master branch. These branches should be developed in parallel, with commits always being made to the development branch before being passed on to master.
+Branching is a way to save you from having to repair terrible, terrible application breaking changes you put into production at 1:00am on a Friday night. To that end, every repository should have at least two branches - a development branch and a master branch. These branches should be developed in parallel, with commits always being made to the development branch before being passed on to master.
 
 In the case of a feature branch workflow, branches are also a way to manage individual project features. Any feature on your project roadmap can and should be made into its own branch that in turn can be pushed into the development-master workflow after the feature is complete. This makes it easier to keep track of specific project milestones and track bugs.
 
