@@ -14,17 +14,15 @@ Nearly all of the software we use (and often take for granted) today makes use o
 
 4) **Stand on the shoulders of giants**: Need a [camera](https://github.com/lwansbrough/react-native-camera) for your React Native app? There's an open source component for that. As the software world continues to embrace micro-service architectures the ability to grab the pieces you need to bring your project to life is invaluable.
 
-## **The Challenge of Managing Open Source Projects**
+## Funding Open Source Projects
 
-Despite the massive growth in the creation of and contribution to open source projects and the realization that process for managing these contributions is still relatively informal. According to the 2016 Future of Open Source survey:
+Despite the resurgence of open source, there are lots of projects without funding. And while Kickstarter and other crowdfunding platforms have made it easy for anyone to sell anything from gadgets to documentaries, getting support for open source software projects can be a bit more challenging.
 
-* 50 percent of companies have no formal policy for selecting and approving open source code.
-* 47 percent of companies don’t have formal processes in place to track open source code, limiting their visibility into their open source and therefore their ability to control it.
-* More than one-third of companies have no process for identifying, tracking or remediating known open source vulnerabilities.
+But even when open source projects raise significant amounts of funding, that funding tends to go towards a small group of paid employees rather than to the total pool of project contributors. In some cases this is just because open source projects don’t have the funding to pay for the work, but especially in the case of larger projects like Mozilla the problem comes down to not having a mechanism to do it. GitHub repositories aren’t companies, contributors aren’t employees, and getting the bank account or PayPal information of in some cases 10,000+ contributors is simply not feasible.
 
-Worse, even the best managed open source projects have no immediate way to incentivize contributors even as new funding accrues to them. This often leads to just a few core developers doing the majority of the work on a given open source project, undermining the spirit of the open source movement and in many cases causing the project to stagnate.
+So what we need is a way to pay pseudo-anonymous GitHub users for work they’ve actually completed that’s a) accessible to projects regardless of how much funding they have and b) doesn’t create a messy bureaucracy likely to include a Google Sheet of PayPal information with Equifax levels of security. 
 
-So how can we help resolve these issues and restore balance to the open source universe?
+To us, this sounds like a job for smart contracts.
 
 ## **Introducing GitToken**
 
