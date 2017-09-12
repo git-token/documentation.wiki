@@ -1,6 +1,6 @@
-## What Are Git Best Practices
-
 **Note:** To many of you this may already be obvious, this guide is meant as a quick introduction to newer GitHub users.
+
+## What Are Git Best Practices
 
 Git and GitHub allow teams to work independently yet collaboratively on software projects by allowing any number of contributors with their own local copies of the codebase to seamlessly manage a centralized remote repository with any number of branches. While this approach to software development is powerful, a tool is only as good as its users. With that in mind, let’s walk through the basics of what best practices for a ‘feature branch’ style workflow looks like on GitHub.
 
