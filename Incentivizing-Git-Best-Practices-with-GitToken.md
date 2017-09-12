@@ -2,19 +2,27 @@
 
 Git and GitHub allow teams to work independently yet collaboratively on software projects by allowing any number of contributors with their own local copies of the codebase to seamlessly manage a centralized remote repository with any number of branches. While this approach to software development is powerful, a tool is only as good as its users. With that in mind, let’s walk through the basics of what best practices for a ‘feature branch’ style workflow looks like on GitHub.
 
-### 1) Make a New Branch `git checkout -b mybranch`
+**Note:** To many of you this may already be obvious, this guide is meant as a quick introduction to newer GitHub users.
+
+### 1) Make a New Branch 
+
+`git checkout -b mybranch`
 
 Branching is a way to save you from having to repair terrible, terrible application breaking changes you put into production at 1:00am on a Friday night. To that end, every repository should have at least two branches - a development branch and a master branch. These branches should be developed in parallel, with commits always being made to the development branch before being passed on to master.
 
 In the case of a feature branch workflow, branches are also a way to manage individual project features. Any feature on your project roadmap can and should be made into its own branch that in turn can be pushed into the development-master workflow after the feature is complete. This makes it easier to keep track of specific project milestones and track bugs.
 
-### 2) Commit Early and Often (with sensible comments) `git add . && git commit -m "my message" && git push -u origin mybranch`
+### 2) Commit Early and Often (with sensible comments) 
+
+`git add . && git commit -m "my comments" && git push -u origin mybranch`
 
 Once you’ve created a branch it’s time to start using it. While adding commits early you can ensure that project contributors are up to date on its current state, it also forces you to keep your commits small, making it easier to pinpoint errors, fix merge conflicts, and [modularize your code](https://builttoadapt.io/standing-on-the-shoulders-of-giants-59762fb0c155). 
 
 Note that committing early and often does not mean committing unfinished or untested code, the goal is to make your software better not worse. In addition, make sure to leave clear and concise comments on any commit you make. [This guide](https://chris.beams.io/posts/git-commit/) to commit messages is a good starting point.
 
 ### 3) Make a Pull Request
+
+`git pull`
 
 Pull requests are a way for you to discuss (and adjust) your proposed changes alongside other repository members. Not every pull request has to be ready for production, in fact pull requests can be a helpful way to get ideas or get advice when you’re stuck. 
 
