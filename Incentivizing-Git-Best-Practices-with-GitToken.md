@@ -56,10 +56,10 @@ That’s it! You should now understand the basics of one of the most popular Git
 * **Issues.** Issues are a way to track tasks, features, or bugs.Creating and managing issues on GitHub is an art. Fortunately there are some great tools like [git-labelmaker](https://github.com/himynameisdave/git-labelmaker) that can help you become a better artist. If you find that your issues are still disorganized, creating milestones is a great way to group them together under a specific project, feature, or time period (e.g. August Sprint).
 * **Project Cards.** Project cards are another way to organize your issues, pull requests, and notes. When an issue is closed or a pull request is merged, the associated card will automatically be crossed out. While project cards aren’t necessary, they can help you keep better track of your long term roadmap if you’re not already using alternatives like Trello.
 
-## Other GitHub Tools
+## Other Tools for your Workflow
 
-* GitHub marketplace
-* Continuous integration tools like Travis CI
+* [GitHub marketplace](https://github.com/marketplace)
+* [Continuous integration tools like Travis CI](https://travis-ci.org/)
 
 ## How GitToken Incentivizes Git and Software Development Best Practices
 
