@@ -6,31 +6,44 @@ Git and GitHub allow teams to work independently yet collaboratively on software
 
 ### 1) Make a New Branch 
 
-`git checkout -b mybranch`
-
 Branching is a way to save you from having to repair terrible, terrible application breaking changes you put into production at 1:00am on a Friday night. To that end, every repository should have at least two branches - a development branch and a master branch. These branches should be developed in parallel, with commits always being made to the development branch before being passed on to master.
 
 In the case of a feature branch workflow, branches are also a way to manage individual project features. Any feature on your project roadmap can and should be made into its own branch that in turn can be pushed into the development-master workflow after the feature is complete. This makes it easier to keep track of specific project milestones and track bugs.
 
-### 2) Commit Early and Often (with sensible comments) 
+`git checkout -b myfeature`
 
-`git add . && git commit -m "my comments" && git push -u origin mybranch`
+### 2) Commit Early and Often (with sensible comments) 
 
 Once you’ve created a branch it’s time to start using it. While adding commits early you can ensure that project contributors are up to date on its current state, it also forces you to keep your commits small, making it easier to pinpoint errors, fix merge conflicts, and [modularize your code](https://builttoadapt.io/standing-on-the-shoulders-of-giants-59762fb0c155). 
 
 Note that committing early and often does not mean committing unfinished or untested code, the goal is to make your software better not worse. In addition, make sure to leave clear and concise comments on any commit you make. [This guide](https://chris.beams.io/posts/git-commit/) to commit messages is a good starting point.
 
+`git add -p`
+`git commit -m "my message"`
+
+If you're working on your branch for a long period of time, make sure to keep up with other changes being made to your branch, development, or master as well.
+
+`git fetch origin`
+`git rebase origin/myfeature`
+`git rebase origin/development`
+`git rebase origin/master`
+
+
 ### 3) Make a Pull Request
 
-`git pull`
-
 Pull requests are a way for you to discuss (and adjust) your proposed changes alongside other repository members. Not every pull request has to be ready for production, in fact pull requests can be a helpful way to get ideas or get advice when you’re stuck. 
+
+`git push origin myfeature`
 
 ### 4) Deploy and Merge
 
 Once everyone is satisfied with the state of the pull request, changes should be deployed into the development branch in order to verify that they actually work as intended. If like most first attempts your branch causes issues you can simply roll back to the existing master branch.
 
 After confirming that everything is working as intended the new code can be merged into the existing master branch.
+
+`git checkout master`
+`git pull origin master`
+`git merge --no-ff myfeature`
 
 That’s it! You should now understand the basics of one of the most popular GitHub workflows. 
 
