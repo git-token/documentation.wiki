@@ -9,9 +9,9 @@ All GitToken contracts are created with an initial supply of zero `0` tokens. Up
 
 Additionally, given special events, such as adding a new member to an organization or reaching a milestone, a reserved supply of tokens is created. The purpose of the reserve supply is to allocate a supply of tokens for auction. The auctioning of these tokens is controlled by the GitToken contract given pre-defined schedule(s). These schedules may be organized by the contributors of the project through vote, or default to the GitToken software to correspond to future events and conditions.
 
-Consequently, the GitToken token issuance and distribution model is continuous; and therefore its supply is inflationary. Inflationary forces are strongest when the rate of supply increases faster than the real output of the per unit value. This may occur when tokens are issued for events that have not been realized or hold intangible value.
+Consequently, the GitToken token issuance and distribution model is continuous, and therefore its supply is inflationary. Inflationary forces are strongest when the rate of supply increases faster than the real output of the per unit value. This may occur when tokens are issued for events that have not been realized or hold intangible value.
 
-For example, issuing tokens for `watch` events is probably the least difficult or easiest way to earn GitToken tokens; simply click the `Star` repository button on a GitToken enabled GitHub repository.
+For example, issuing tokens for `watch` events is probably the easiest way to earn GitToken tokens, simply click the `Watch` or `Star` repository buttons on a GitToken enabled GitHub repository. 
 
 This event may hold intangible value as it may represent future word of mouth marketing or other channels of connection. However, it may also become an attack surface, if the frequency of watch events is abnormally high relative to the frequency of other contribution events.
 
