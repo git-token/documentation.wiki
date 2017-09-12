@@ -24,8 +24,11 @@ Note that committing early and often does not mean committing unfinished or unte
 If you're working on your branch for a long period of time, make sure to keep up with other changes being made to your branch, development, or master as well.
 
 `git fetch origin`
+
 `git rebase origin/myfeature`
+
 `git rebase origin/development`
+
 `git rebase origin/master`
 
 
