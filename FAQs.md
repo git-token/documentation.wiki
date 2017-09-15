@@ -1,13 +1,29 @@
+## Who can use GitToken?
+
+Anyone with a GitHub organization can use GitToken. As a community focused project our solution is for organizations of all sizes, not just enterprise.  
+
+## How can I get started with GitToken
+
+Simply run `git token register` and follow the instructions provided. Before getting started you'll need a GitHub organization and personal access token.
+
 ## I don't have a GitHub personal access token, how do I get one?
 
 ## How do I set up my GitHub web hook?
 
 ## What events can I track and reward using GitToken?
 
+## Are there any other limits on how tokens are issued?
+
+No, GitToken allows organizations to have full control over what events in their repositories are worth. However, we encourage users to set rewards that incentivize good GitHub practices for the best results. One such workflow, the feature branching workflow, is described in our 'best practices' section.
+
 ## Can I block or remove users that abuse the reward system?
+
+## How can I see who's donated to my project?
+
+Since any exchange of tokens is processed through the Ethereum blockchain it is up to those donating whether they want to disclose more than their public Ethereum address.
 
 ## How can contributors redeem tokens issued?
 
-## How can I see how many tokens I've issued or the number of donations I've received?
+## How can I see the number of tokens I've issued or donations my project has received?
 
 
