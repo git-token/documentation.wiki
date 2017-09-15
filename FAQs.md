@@ -22,6 +22,10 @@ No, GitToken allows organizations to have full control over what events in their
 
 Since any exchange of tokens is processed through the Ethereum blockchain it is up to those donating whether they want to disclose more than their public Ethereum address.
 
+## Are my donations to projects through GitToken tax deductible?
+
+No, GitToken is not a registered non-profit and so donations to projects are not tax deductible.
+
 ## How can contributors redeem tokens issued?
 
 ## How can I see the number of tokens I've issued or donations my project has received?
