@@ -4,11 +4,11 @@ Anyone with a GitHub organization can use GitToken. As a community focused proje
 
 ## How can I get started with GitToken
 
-Simply run `git token register` and follow the instructions provided. Before getting started you'll need a GitHub organization and personal access token.
+Simply run `git token register` and follow the instructions provided. Before getting started you'll need a GitHub organization and personal access token. Note that you 
 
 ## I don't have a GitHub personal access token, how do I get one?
 
-## How do I set up my GitHub web hook?
+Click on your account icon in the top right hand corner 
 
 ## What events can I track and reward using GitToken?
 
