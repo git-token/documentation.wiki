@@ -63,5 +63,3 @@ No, GitToken is not a registered non-profit and so donations to projects are not
 ## How can contributors redeem tokens issued?
 
 ## How can I see the number of tokens I've issued or donations my project has received?
-
-
