@@ -52,6 +52,8 @@ We encourage users to set rewards that incentivize good GitHub practices for the
 
 ## Can I block or remove users that abuse the reward system?
 
+Yes, you can use the tools already provided by GitHub to remove users from your repository and prevent spam.
+
 ## How can I see who's donated to my project?
 
 Since any exchange of tokens is processed through the Ethereum blockchain it is up to those donating whether they want to disclose more than their public Ethereum address.
@@ -63,3 +65,5 @@ No, GitToken is not a registered non-profit and so donations to projects are not
 ## How can contributors redeem tokens issued?
 
 ## How can I see the number of tokens I've issued or donations my project has received?
+
+The GitToken terminal and dashboard will both provide details on the tokens associated with your organization. We'll make sure to provide more updates on this as we continue to build these features.
