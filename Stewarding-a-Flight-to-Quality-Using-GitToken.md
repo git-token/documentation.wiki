@@ -72,7 +72,7 @@ Looking into the terms and conditions associated with a product you're buying or
 
 ## Stewarding a Flight to Quality
 
-While the above might provide a good starting point for evaluating blockchain projects, the market is still relatively nascent and, like many nascent markets, opaque. This opacity has resulted in **a)** money flowing into a wide range of projects as speculators hope that more darts will give them a better chance of hitting the bullseye and **b** [a significant number of potential contributors staying on the sidelines solely due to "a lack of information or third party research"](https://media.coindesk.com/uploads/2017/09/state_of_blockchain_q2_2017.pdf). We believe this situation can be improved by:
+While the above might provide a good starting point for evaluating blockchain projects, the market is still relatively nascent and, like many nascent markets, opaque. This opacity has resulted in **a)** money flowing into a wide range of projects of varying quality as speculators hope that more darts will give them a better chance of hitting the bullseye and **b** [a significant number of potential contributors staying on the sidelines solely due to "a lack of information or third party research"](https://media.coindesk.com/uploads/2017/09/state_of_blockchain_q2_2017.pdf). We believe this situation can be improved by:
 
 a) Shining a light on projects using real-time data to help contributors to make sound decisions about where to put their money; and
 
