@@ -2,6 +2,10 @@
 
 Anyone with a GitHub organization can use GitToken. As a community focused project our solution is for organizations of all sizes, not just enterprise.  
 
+## Is GitToken a single token and if so do I have to purchase it to reward contributors?
+
+No! GitToken is a service that allows anyone to create their own ERC20 tokens to reward contributors. As such the value of distributions in your organization are completely independent of the value of GTK.
+
 ## How can I get started with GitToken
 
 Simply run `git token register` and follow the instructions provided to set up your tokens and get your web hook. Note that in order to register you'll need a GitHub organization and personal access token. which you can access by going to Settings > Developer Settings > Personal Access Tokens. Here's an example of what the registration process looks like: ![git-token-register](https://raw.githubusercontent.com/git-token/media/master/gifs/git-token-register.gif)
